@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create and Display Dynamic List</title>
+</head>
+<body>
+    <button onclick="createAndDisplayList()">Create and Display List</button>
+    <ul id="list"></ul>
+
+    <script>
+        function createAndDisplayList() {
+            const itemCount = prompt("Введите количество пунктов:");
+
+            if (!itemCount || isNaN(itemCount) || itemCount <= 0) {
+                alert("Некорректное количество пунктов");
+                return;
+            }
+
+            const list = document.getElementById('list');
+
+            for (let i = 0; i < itemCount; i++) {
+                const itemContent = prompt(`Введите содержимое для пункта ${i + 1}:`);
+                const listItem = document.createElement('li');
+                listItem.textContent = itemContent;
+                list.appendChild(listItem);
+            }
+
+            displayListContent(list);
+        }
+
+        function displayListContent(list) {
+            // Получение всех элементов списка
+            const items = list.querySelectorAll('li');
+
+            // Перебор элементов и вывод их содержимого
+            items.forEach((item, index) => {
+                alert(`Содержимое пункта ${index + 1}: ${item.textContent}`);
+            });
+        }
+    </script>
+</body>
+</html>

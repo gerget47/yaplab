@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добавление дней к текущей дате</title>
+</head>
+<body>
+    <script>
+        // Запрашиваем у пользователя количество дней для добавления
+        const n = parseInt(prompt("Введите количество дней для добавления:"));
+
+        // Получаем текущую дату
+        const currentDate = new Date();
+
+        // Добавляем к текущей дате n дней
+        currentDate.setDate(currentDate.getDate() + n);
+
+        // Форматируем дату для вывода
+        const formattedDate = currentDate.toLocaleDateString("ru-RU");
+
+        // Выводим результат
+        alert(`Через ${n} дней будет ${formattedDate}`);
+    </script>
+</body>
+</html>

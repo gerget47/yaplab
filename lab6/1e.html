@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Доля букв латинского алфавита</title>
+</head>
+<body>
+    <script>
+        // Запрашиваем у пользователя строку
+        const inputString = prompt("Введите строку:");
+
+        // Считаем количество символов, являющихся буквами латинского алфавита
+        let latinLettersCount = 0;
+        for (const char of inputString) {
+            if ((char >= 'a' && char <= 'z') || (char >= 'A' && char <= 'Z')) {
+                latinLettersCount++;
+            }
+        }
+
+        // Вычисляем долю букв латинского алфавита в строке
+        const totalLettersCount = inputString.length;
+        const latinLettersPercentage = (latinLettersCount / totalLettersCount) * 100;
+
+        // Выводим результат
+        alert(`Доля букв латинского алфавита в строке: ${latinLettersPercentage.toFixed(2)}%`);
+    </script>
+</body>
+</html>

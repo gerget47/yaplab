@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sin(x)</title>
+</head>
+<body>
+    <script>
+        // Запрашиваем у пользователя значение x
+        const x = prompt("Введите значение x для sin(x):");
+
+        // Парсим введенное значение в число
+        const xValue = parseFloat(x);
+
+        // Проверяем, является ли введенное значение числом
+        if (!isNaN(xValue)) {
+            // Вычисляем sin(x) и выводим результат
+            const result = Math.sin(xValue);
+            alert(`sin(${x}) = ${result}`);
+        } else {
+            // Выводим сообщение об ошибке, если введенное значение не является числом
+            alert("Пожалуйста, введите числовое значение для x.");
+        }
+    </script>
+</body>
+</html>

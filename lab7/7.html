@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 7</title>
+    <style>
+        h4 { font-weight: 100; }
+        
+        #line-container {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        #line {
+            width: 50%;
+            margin: 0;
+            padding: 0;
+            height: 10px;
+            background-color: black;
+        }
+
+        table {
+            border-collapse: collapse;
+        }
+
+        td {
+            border: 2px double silver;
+            padding: 8px;
+        }
+
+        .alignment {
+            margin: 0;
+        }
+
+        input[type="number"] {
+            width: 75px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Горизонтальные линии</h2>
+    <h4>Выберите значения параметров, которые требуется изменить, и нажмите кнопку <b>Выполнить</b>.</h4>
+
+    <div id="line-container">
+        <hr id="line">
+    </div>
+    <table>
+        <tr>
+            <td>
+                <pc class="alignment">Выравнивание</p>
+                <input type="radio" id="left" name="align-hr" value="LEFT" onchange="changeAlignment(this.value)">
+                <label for="left">LEFT</label><br>
+                <input type="radio" id="center" name="align-hr" value="CENTER" onchange="changeAlignment(this.value)" checked>
+                <label for="center">CENTER</label><br>
+                <input type="radio" id="right" name="align-hr" value="RIGHT" onchange="changeAlignment(this.value)">
+                <label for="right">RIGHT</label><br>
+                <input type="number" id="size-hr" min="1" onchange="changeSize(this.value)">
+                <label for="size-hr">толщина линии (size)</label><br>
+                <input type="number" id="width-hr" min="1" max="100" onchange="changeWidth(this.value)">
+                <label for="width-hr">длина линии (width)</label><br>
+            </td>
+            <td>
+                <p class="alignment">Цвет линии (color)</p>
+                <select id="colors" onchange="changeColor(this.value)">
+                    <option value="red">Red</option>
+                    <option value="orange">Orange</option>
+                    <option value="yellow">Yellow</option>
+                    <option value="green">Green</option>
+                    <option value="blue">Blue</option>
+                    <option value="indigo">Indigo</option>
+                    <option value="violet">Violet</option>
+                    <option value="brown">Brown</option>
+                    <option value="pink">Pink</option>
+                    <option value="cyan">Cyan</option>
+                    <option value="magenta">Magenta</option>
+                    <option value="silver">Silver</option>
+                    <option value="gold">Gold</option>
+                    <option value="gray">Gray</option>
+                    <option value="black">Black</option>
+                </select>
+            </td>
+        </tr>
+    </table>
+    <script>
+        function changeColor(selectedColor) {
+            var line = document.getElementById('line');
+            line.style.backgroundColor = selectedColor;
+            line.style.borderColor = selectedColor;
+        }
+
+        function changeWidth(selectedWidth) {
+            var line = document.getElementById('line');
+            line.style.width = selectedWidth + '%';
+        }
+
+        function changeSize(selectedSize) {
+            var line = document.getElementById('line');
+            line.style.height = selectedSize + 'px';
+        }
+
+        function changeAlignment(alignment) {
+            var lineContainer = document.getElementById("line-container");
+            switch (alignment) {
+            case "LEFT":
+                lineContainer.style.justifyContent = "flex-start";
+                break;
+            case "CENTER":
+                lineContainer.style.justifyContent = "center";
+                break;
+            case "RIGHT":
+                lineContainer.style.justifyContent = "flex-end";
+                break;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Созуруков Максим</title>
+</head>
+<body>
+    <p>Введите начисленную зарплату за следующие месяцы</p>
+    <form>
+        <style>
+            label {
+                margin: 10px;
+            }
+        </style>
+        <label for="month1">Январь:</label>
+        <input type="number" id="month1"><br>
+        <label for="month2">Февраль:</label>
+        <input type="number" id="month2"><br>
+        <label for="month3">Март:</label>
+        <input type="number" id="month3"><br>
+        <label for="month4">Апрель:</label>
+        <input type="number" id="month4"><br>
+        <label for="month5">Май:</label>
+        <input type="number" id="month5"><br>
+        <label for="month6">Июнь:</label>
+        <input type="number" id="month6"><br>
+
+        <label for="average">Средняя зарплата:</label>
+        <input type="text" id="average" readonly><br>
+        <button type="button" onclick="calculateAverage()">Вычислить</button>
+    </form>
+
+    <script>
+        function calculateAverage() {
+            let sum = 0;
+            for (let i = 1; i <= 6; i++) {
+                sum += parseFloat(document.getElementById("month" + i).value);
+            }
+            let avg = sum / 6;
+            document.getElementById("average").value = avg;
+        }
+    </script>
+</body>
+</html>

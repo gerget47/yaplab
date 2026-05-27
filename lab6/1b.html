@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проверка точки в квадрате</title>
+</head>
+<body>
+    <script>
+        // Запрашиваем у пользователя координаты точки
+        const x = parseFloat(prompt("Введите координату x точки:"));
+        const y = parseFloat(prompt("Введите координату y точки:"));
+
+        // Запрашиваем у пользователя координаты вершин квадрата
+        const x1 = parseFloat(prompt("Введите координату x первой вершины квадрата:"));
+        const y1 = parseFloat(prompt("Введите координату y первой вершины квадрата:"));
+        const x2 = parseFloat(prompt("Введите координату x второй вершины квадрата:"));
+        const y2 = parseFloat(prompt("Введите координату y второй вершины квадрата:"));
+
+        // Проверяем, принадлежит ли точка квадрату
+        if ((x >= Math.min(x1, x2) && x <= Math.max(x1, x2)) && (y >= Math.min(y1, y2) && y <= Math.max(y1, y2))) {
+            alert("Точка принадлежит квадрату.");
+        } else {
+            alert("Точка не принадлежит квадрату.");
+        }
+    </script>
+</body>
+</html>

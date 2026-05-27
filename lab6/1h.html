@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Замена элементов на диагоналях</title>
+</head>
+<body>
+    <script>
+        // Запрашиваем у пользователя порядок квадратной матрицы
+        const n = parseInt(prompt("Введите порядок квадратной матрицы:"));
+
+        // Создаем и заполняем матрицу случайными значениями
+        const matrix = [];
+        for (let i = 0; i < n; i++) {
+            matrix[i] = [];
+            for (let j = 0; j < n; j++) {
+                matrix[i][j] = Math.floor(Math.random() * 100); // Генерируем случайное число от 0 до 99
+            }
+        }
+
+        // Находим максимальный и минимальный элементы на диагоналях
+        let maxDiagonalElement = matrix[0][0];
+        let minDiagonalElement = matrix[0][0];
+        for (let i = 0; i < n; i++) {
+            if (matrix[i][i] > maxDiagonalElement) {
+                maxDiagonalElement = matrix[i][i];
+            }
+            if (matrix[i][n - i - 1] < minDiagonalElement) {
+                minDiagonalElement = matrix[i][n - i - 1];
+            }
+        }
+
+        // Заменяем элементы на диагоналях, кроме максимального и минимального значения
+        for (let i = 0; i < n; i++) {
+            for (let j = 0; j < n; j++) {
+                if (i === j || i + j === n - 1) { // Проверяем, находится ли элемент на диагонали
+                    if (matrix[i][j] !== maxDiagonalElement && matrix[i][j] !== minDiagonalElement) {
+                        matrix[i][j] = 0; // Заменяем элемент на 0, если он не равен максимальному или минимальному значению
+                    }
+                }
+            }
+        }
+
+        // Выводим результат в виде строки
+        let resultString = "";
+        for (let i = 0; i < n; i++) {
+            for (let j = 0; j < n; j++) {
+                resultString += matrix[i][j] + " ";
+            }
+            resultString += "\n";
+        }
+
+        // Выводим результат
+        alert(resultString);
+    </script>
+</body>
+</html>

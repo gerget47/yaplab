@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessing DOM Elements with Values</title>
+</head>
+<body>
+    <div>Пользователи:</div>
+    <ul>
+        <li>Джон</li>
+        <li>Пит</li>
+    </ul>
+
+    <script>
+        // Получение элемента <div> вместе с его значением
+        const divElement = document.querySelector('div');
+        console.log('Элемент <div>:', divElement.tagName, divElement.innerText);
+
+        // Получение элемента <ul> вместе с его значением
+        const ulElement = document.querySelector('ul');
+        console.log('Элемент <ul>:', ulElement.tagName, ulElement.innerText);
+
+        // Получение второго элемента <li> вместе с его значением
+        const secondLiElement = document.querySelectorAll('li')[1];
+        console.log('Второй <li> (с именем Пит):', secondLiElement.tagName, secondLiElement.innerText);
+    </script>
+</body>
+</html>

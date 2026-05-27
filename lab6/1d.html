@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проверка адреса электронной почты</title>
+</head>
+<body>
+    <script>
+        // Запрашиваем у пользователя адрес электронной почты
+        const email = prompt("Введите адрес электронной почты:");
+
+        // Проверяем наличие символа "@" в адресе
+        if (email.includes("@")) {
+            alert("Адрес электронной почты введен корректно.");
+        } else {
+            alert("В адресе электронной почты отсутствует символ \"@\".");
+        }
+    </script>
+</body>
+</html>

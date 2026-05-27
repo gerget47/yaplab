@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Удаление повторяющихся слов</title>
+</head>
+<body>
+    <script>
+        // Запрашиваем у пользователя строку
+        const inputString = prompt("Введите строку:");
+
+        // Разбиваем строку на слова, удаляем повторяющиеся слова и объединяем результат обратно в строку
+        const uniqueWords = [...new Set(inputString.split(" "))];
+        const resultString = uniqueWords.join(" ");
+
+        // Выводим результат
+        alert(`Строка после удаления повторяющихся слов: ${resultString}`);
+    </script>
+</body>
+</html>

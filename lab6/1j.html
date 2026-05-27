@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Количество месяцев до 1 сентября</title>
+</head>
+<body>
+    <script>
+        // Получаем текущую дату
+        const currentDate = new Date();
+
+        // Получаем месяц текущей даты
+        const currentMonth = currentDate.getMonth();
+
+        // Если текущий месяц меньше сентября (8 - индекс сентября в JavaScript)
+        if (currentMonth < 8) {
+            // Вычисляем количество месяцев до сентября
+            const monthsUntilSeptember = 8 - currentMonth;
+            alert(`До 1 сентября осталось ${monthsUntilSeptember} месяцев`);
+        } else if (currentMonth === 8) { // Если текущий месяц сентябрь
+            alert("Сегодня 1 сентября!");
+        } else { // Если текущий месяц после сентября
+            alert("1 сентября уже прошел в этом году");
+        }
+    </script>
+</body>
+</html>
